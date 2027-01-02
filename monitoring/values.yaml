@@ -27,6 +27,8 @@ prometheus:
 
     serviceMonitorSelectorNilUsesHelmValues: false
 
+    serviceMonitorNamespaceSelector: {}
+
     resources:
       requests:
         cpu: 200m

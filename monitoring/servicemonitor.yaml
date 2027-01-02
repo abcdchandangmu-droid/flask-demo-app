@@ -7,6 +7,10 @@ metadata:
     app: flask-demo-app
 
 spec:
+  namespaceSelector:
+    matchNames:
+      - default
+
   selector:
     matchLabels:
       app: flask-demo-app
