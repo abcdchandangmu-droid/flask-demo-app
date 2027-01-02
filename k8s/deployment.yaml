@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: flask-demo-app
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: flask-demo-app
+
+  template:
+    metadata:
+      labels:
+        app: flask-demo-app
+
+    spec:
+      containers:
+        - name: flask-demo-app
+          image: acrflaskdevops2027.azurecr.io/flask-demo-app:latest
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 5000
