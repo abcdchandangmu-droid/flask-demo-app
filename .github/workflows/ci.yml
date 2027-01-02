@@ -41,17 +41,23 @@ jobs:
       # Azure publishing temporarily disabled.
       # Re-enable when Azure infrastructure is recreated.
 
-      # - name: Login to Azure
-      #   uses: azure/login@v2
-      #   with:
-      #     client-id: ${{ vars.AZURE_CLIENT_ID }}
-      #     tenant-id: ${{ vars.AZURE_TENANT_ID }}
-      #     subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Login to Azure
+        if: ${{ github.event_name == 'push' && vars.ENABLE_AZURE_DEPLOYMENT == 'true' }}
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
-      # - name: Login to Azure Container Registry
-      #   run: az acr login --name acrflaskdevops2027
+      - name: Login to Azure Container Registry
+        if: ${{ github.event_name == 'push' && vars.ENABLE_AZURE_DEPLOYMENT == 'true' }}
+        run: az acr login --name acrflaskdevops2027
 
-      # - name: Tag and push Docker image to ACR
+      - name: Tag and push Docker image to ACR
+        if: ${{ github.event_name == 'push' && vars.ENABLE_AZURE_DEPLOYMENT == 'true' }}
+        run: |
+          docker tag flask-demo-app:latest acrflaskdevops2027.azurecr.io/flask-demo-app:latest
+          docker push acrflaskdevops2027.azurecr.io/flask-demo-app:latest
       #   run: |
       #     docker tag flask-demo-app:latest acrflaskdevops2027.azurecr.io/flask-demo-app:latest
       #     docker push acrflaskdevops2027.azurecr.io/flask-demo-app:latest
