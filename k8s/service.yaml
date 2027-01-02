@@ -6,14 +6,13 @@ metadata:
   labels:
     app: flask-demo-app
 
-
 spec:
   type: LoadBalancer
 
   selector:
     app: flask-demo-app
 
-    ports:
+  ports:
     - name: http
       protocol: TCP
       port: 80
