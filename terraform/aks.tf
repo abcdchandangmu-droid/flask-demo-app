@@ -10,6 +10,10 @@ resource "azurerm_kubernetes_cluster" "devops_aks" {
     name       = "default"
     node_count = 1
     vm_size    = "Standard_D2as_v5"
+
+    upgrade_settings {
+      max_surge = "10%"
+    }
   }
 
   identity {
