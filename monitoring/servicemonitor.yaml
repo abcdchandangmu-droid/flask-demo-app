@@ -1,0 +1,17 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+
+metadata:
+  name: flask-demo-monitor
+  labels:
+    app: flask-demo-app
+
+spec:
+  selector:
+    matchLabels:
+      app: flask-demo-app
+
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

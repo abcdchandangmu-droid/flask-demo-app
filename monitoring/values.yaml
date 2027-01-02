@@ -1,0 +1,33 @@
+# Prometheus configuration
+prometheus:
+  prometheusSpec:
+    scrapeInterval: 15s
+
+    serviceMonitorSelectorNilUsesHelmValues: false
+
+    resources:
+      requests:
+        memory: 512Mi
+        cpu: 200m
+      limits:
+        memory: 1Gi
+        cpu: 500m
+
+# Grafana configuration
+grafana:
+  enabled: true
+
+  service:
+    type: ClusterIP
+
+  resources:
+    requests:
+      memory: 128Mi
+      cpu: 100m
+    limits:
+      memory: 512Mi
+      cpu: 300m
+
+# Alertmanager configuration
+alertmanager:
+  enabled: true

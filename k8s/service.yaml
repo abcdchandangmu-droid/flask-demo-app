@@ -3,6 +3,9 @@ kind: Service
 
 metadata:
   name: flask-demo-service
+  labels:
+    app: flask-demo-app
+
 
 spec:
   type: LoadBalancer
@@ -10,7 +13,8 @@ spec:
   selector:
     app: flask-demo-app
 
-  ports:
-    - protocol: TCP
+    ports:
+    - name: http
+      protocol: TCP
       port: 80
       targetPort: 5000
